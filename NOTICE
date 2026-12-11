@@ -1,0 +1,10 @@
+SignalProspect
+
+The v0.1 prototype was developed on OpenOutFind, an Apache-2.0 project.
+Upstream source and revision:
+https://github.com/eracle/OpenOutFind/tree/6d74395b3fee58f4450ddff3b3422ec17dec608d
+
+SignalProspect v0.2 packages its own public-web research, evidence review,
+shortlist comparison and local run storage. Source attribution for the
+original prototype is retained here. Prospector inspired the company-first
+search workflow: https://github.com/Studio-Intrinsic/prospector

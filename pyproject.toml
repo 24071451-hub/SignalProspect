@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "signalprospect"
+version = "0.2.0"
+description = "Evidence-backed B2B prospect discovery from public sources with Codex CLI."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["b2b", "lead-generation", "prospecting", "codex", "public-data"]
+dependencies = ["Django>=5.2,<7", "pydantic>=2.9,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+signalprospect = "signalprospect.cli:main"
+
+[project.urls]
+Repository = "https://github.com/24071451-hub/SignalProspect"
+Issues = "https://github.com/24071451-hub/SignalProspect/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["signalprospect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
