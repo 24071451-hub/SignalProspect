@@ -190,13 +190,14 @@ def research_list(
     end_date = as_of.date().isoformat()
     inputs = {"product": product, "target": target, "since": start_date, "as_of": end_date}
     monitored = context.get("projects", [])
-    deadline = monotonic() + min(timeout, 300)
+    started = monotonic()
+    budget = min(timeout, 300)
     discovery_inputs = dict(inputs)
     if context.get("contacts"):
         discovery_inputs["known_contacts"] = [
             {key: row[key] for key in ("name", "company", "role")} for row in context["contacts"]
         ]
-    discovery = _search(_DISCOVER, discovery_inputs, _Discovery, deadline - monotonic())
+    discovery = _search(_DISCOVER, discovery_inputs, _Discovery, budget - (monotonic() - started))
     outside_window = "Omitted project events dated outside the requested window."
     contacts = list(discovery.contacts)
     projects = [
@@ -213,7 +214,8 @@ def research_list(
         expected = {project["id"]: project for project in batch}
         tracked = [{k: project[k] for k in ("id", "name", "location", "company", "stage", "event_date",
                                             "claim", "source_url") if k in project} for project in batch]
-        result = _search(_RECHECK, {**inputs, "monitored_projects": tracked}, _Rechecks, deadline - monotonic())
+        result = _search(_RECHECK, {**inputs, "monitored_projects": tracked}, _Rechecks,
+                         budget - (monotonic() - started))
         if sorted(item.id for item in result.rechecks) != sorted(expected):
             raise ResearchError("Codex recheck did not return exactly one outcome per monitored project.")
         for item in result.rechecks:
