@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "signalprospect"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evidence-backed B2B prospect discovery from public sources with Codex CLI."
 readme = "README.md"
 requires-python = ">=3.12"

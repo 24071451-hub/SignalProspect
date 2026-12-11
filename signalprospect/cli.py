@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import store
+from .list_cli import add_list_commands, run_list_command
 from .report import inspect_run, print_shortlist, write_csv
 from .research import ResearchError, research
 
@@ -41,6 +42,7 @@ def arguments(argv):
     for command in (find, refine):
         command.add_argument("--timeout", type=positive, default=300, help="Seconds allowed per Codex call.")
     admin = parsers.add_parser("admin", help="Inspect research runs in the local Django Admin.")
+    add_list_commands(parsers)
     admin.add_argument("--create-user", action="store_true", help="Create a local admin account and exit.")
     for command in (find, refine, show, export, admin):
         command.add_argument("--db", type=Path, default=os.environ.get("SIGNALPROSPECT_DB"),
@@ -87,6 +89,8 @@ def main(argv=None):
     run = None
     try:
         store.initialize_store(args.db or Path.home() / ".signalprospect" / "research.sqlite3")
+        if args.command == "list":
+            return run_list_command(args)
         if args.command == "admin":
             from django.core.management import call_command
 
@@ -114,7 +118,8 @@ def main(argv=None):
             print_shortlist(view)
         return 0
     except ObjectDoesNotExist:
-        print(f"Run {args.run_id} was not found in this database.", file=sys.stderr)
+        label = f"List {args.list_id}" if args.command == "list" else f"Run {args.run_id}"
+        print(f"{label} was not found in this database.", file=sys.stderr)
     except (ResearchError, ValueError, DatabaseError, OSError) as exc:
         print(str(exc), file=sys.stderr)
         if run and args.command in {"find", "refine"}:

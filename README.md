@@ -2,7 +2,7 @@
 
 SignalProspect turns a product description and a target customer into a ranked B2B prospect shortlist. Each qualified person comes with public sources, a reason they fit, and a concrete question you can ask them. When a project or initiative matters, the shortlist shows what the source establishes and what you still need to find out.
 
-[Quickstart](#quickstart) · [Research workflow](#research-workflow) · [Field test](#field-test) · [Local workspace](#local-workspace)
+[Quickstart](#quickstart) · [Research workflow](#research-workflow) · [Field test](#field-test) · [Weekly lists](#weekly-lists) · [Local workspace](#local-workspace)
 
 ![Fictional CLI example showing a lighting designer, supporting sources, an unknown buying role, and a question to ask next.](docs/signalprospect-demo.png)
 
@@ -42,6 +42,39 @@ Add `--profile-only` to `find` to pause at the initial shortlist. Review it with
 ## Field test
 
 A search for U.S. academic library staff who manage in-house digitization of fragile books or oversized materials found four qualifying names in 116 seconds. The 118-second follow-up kept the same four people in the same order. It clarified one lab’s existing capture equipment and surfaced a Harvard imaging librarian for review. Her staff page confirms her title and department. Who selects equipment remains open. [Illinois digitization lab](https://www.library.illinois.edu/preservation/digitization-services/digitization-lab/) · [Harvard staff listing](https://library.harvard.edu/staff/marissa-kings-garwig)
+
+## Weekly lists
+
+Create a saved list to track newly qualified contacts, people who still need review, and project milestones. Each weekly run searches the target market for new leads and checks previously tracked projects for updates. The default schedule is Monday at 09:00 in the list's time zone.
+
+```sh
+signalprospect list create --name "Malaysia hotel lighting" --product "Architectural lighting for hotels" --target "Lighting designers at hospitality design firms in Malaysia" --timezone Asia/Kuala_Lumpur
+signalprospect list tick
+signalprospect list show LIST_ID
+```
+
+Replace `LIST_ID` with the ID printed by `list create`. Set your scheduler to run `signalprospect list tick` regularly so it can process due lists.
+
+On Windows, run the included installer from the checkout in your signed-in account. Use the Python executable from the environment where you installed SignalProspect.
+
+```powershell
+.\scripts\weekly-lists.ps1 -Python .\.venv\Scripts\python.exe
+```
+
+The Windows task checks for due lists every 15 minutes and at sign-in. Each list keeps its own time zone and weekly slot. A missed week is caught up on the next available tick, with a two-day overlap in the discovery window. Failed updates retain their cursor for retry. Live searches require an available computer, a signed-in Windows session and Codex access. Use `signalprospect list ls` to see schedules, or `list show LIST_ID --json` to inspect source links, research coverage and earlier changes.
+
+### Two-week offline demo
+
+The [first week](examples/malaysia-lighting/week-1.json) and [second week](examples/malaysia-lighting/week-2.json) use fictional people, projects, and `.example` sources. Use a fresh demo database and replace `LIST_ID` with the new simulation list ID.
+
+```sh
+signalprospect list create --name "Malaysia hotel lighting demo" --product "Architectural lighting for hotels" --target "Lighting designers at hospitality design firms in Malaysia" --timezone Asia/Kuala_Lumpur --simulation --at 2026-11-29T01:00:00Z --db weekly-demo.sqlite3
+signalprospect list update LIST_ID --observations examples/malaysia-lighting/week-1.json --at 2026-11-30T01:00:00Z --db weekly-demo.sqlite3
+signalprospect list update LIST_ID --observations examples/malaysia-lighting/week-2.json --at 2026-12-07T01:00:00Z --db weekly-demo.sqlite3
+signalprospect list show LIST_ID --db weekly-demo.sqlite3
+```
+
+Week 1 records Nur Aina Rahman and the announced Teluk Meranti Hotel renovation. Week 2 adds Farid Lim as a qualified contact and Maya Teoh for review. It links Nur Aina's existing record to the new Laman Suri Suites project, supported by a second source. Teluk Meranti moves to an open lighting tender. A trade publication's republication of the first week's announcement contributes no new milestone.
 
 ## Local workspace
 

@@ -1,0 +1,82 @@
+{
+  "contacts": [
+    {
+      "name": "Nur Aina Rahman",
+      "company": "Ruang Lumen Studio",
+      "role": "Senior Lighting Designer",
+      "profile_url": "https://ruanglumen.example/team/nur-aina-rahman",
+      "company_url": "https://ruanglumen.example",
+      "status": "qualified",
+      "source_url": "https://suriatelier.example/work/laman-suri-suites",
+      "claim": "The architect's credits identify Nur Aina Rahman of Ruang Lumen Studio as the lighting designer for Laman Suri Suites."
+    },
+    {
+      "name": "Farid Lim",
+      "company": "Suri Atelier",
+      "role": "Lighting Design Lead",
+      "profile_url": "https://suriatelier.example/team/farid-lim",
+      "company_url": "https://suriatelier.example",
+      "status": "qualified",
+      "source_url": "https://suriatelier.example/team/farid-lim",
+      "claim": "The atelier's team page identifies Farid Lim as its lighting design lead for hotel interiors."
+    },
+    {
+      "name": "Maya Teoh",
+      "company": "Suri Atelier",
+      "role": "",
+      "profile_url": "",
+      "company_url": "https://suriatelier.example",
+      "status": "review",
+      "source_url": "https://suriatelier.example/work/laman-suri-suites",
+      "claim": "The project's credits name Maya Teoh on the design team. Her current role and lighting responsibilities are unconfirmed."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Teluk Meranti Hotel Renovation",
+      "location": "George Town, Penang, Malaysia",
+      "company": "Meranti Quay Hospitality",
+      "stage": "announced",
+      "event_date": "2026-11-25",
+      "source_url": "https://straitshoteldesign.example/news/teluk-meranti-renovation",
+      "claim": "The trade publication republished the operator's 25 November announcement about renovating the hotel's guest rooms and lobby.",
+      "participants": [
+        {
+          "name": "Nur Aina Rahman",
+          "company": "Ruang Lumen Studio",
+          "role": "Lighting designer",
+          "source_url": "https://straitshoteldesign.example/news/teluk-meranti-renovation",
+          "claim": "The republished announcement credits Nur Aina Rahman with the lobby lighting concept."
+        }
+      ]
+    },
+    {
+      "name": "Teluk Meranti Hotel Renovation",
+      "location": "George Town, Penang, Malaysia",
+      "company": "Meranti Quay Hospitality",
+      "stage": "tender_open",
+      "event_date": "2026-12-03",
+      "source_url": "https://merantiquay.example/tenders/teluk-meranti-lighting",
+      "claim": "The hotel operator issued a tender for lobby and guest-room lighting fixtures.",
+      "participants": []
+    },
+    {
+      "name": "Laman Suri Suites Refurbishment",
+      "location": "Kuala Lumpur, Malaysia",
+      "company": "Laman Suri Hospitality",
+      "stage": "planned",
+      "event_date": "2026-12-04",
+      "source_url": "https://suriatelier.example/work/laman-suri-suites",
+      "claim": "The architect lists the suite and reception refurbishments as in design.",
+      "participants": [
+        {
+          "name": "Nur Aina Rahman",
+          "company": "Ruang Lumen Studio",
+          "role": "Lighting designer",
+          "source_url": "https://suriatelier.example/work/laman-suri-suites",
+          "claim": "The project credits name Nur Aina Rahman as the lighting designer."
+        }
+      ]
+    }
+  ]
+}

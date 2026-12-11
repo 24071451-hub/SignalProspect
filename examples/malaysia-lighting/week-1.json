@@ -1,0 +1,34 @@
+{
+  "contacts": [
+    {
+      "name": "Nur Aina Rahman",
+      "company": "Ruang Lumen Studio",
+      "role": "Senior Lighting Designer",
+      "profile_url": "https://ruanglumen.example/team/nur-aina-rahman",
+      "company_url": "https://ruanglumen.example",
+      "status": "qualified",
+      "source_url": "https://ruanglumen.example/team/nur-aina-rahman",
+      "claim": "The studio's team page lists Nur Aina Rahman as its senior lighting designer for hospitality projects."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Teluk Meranti Hotel Renovation",
+      "location": "George Town, Penang, Malaysia",
+      "company": "Meranti Quay Hospitality",
+      "stage": "announced",
+      "event_date": "2026-11-25",
+      "source_url": "https://merantiquay.example/news/teluk-meranti-renovation",
+      "claim": "The operator announced a renovation of the hotel's guest rooms and lobby.",
+      "participants": [
+        {
+          "name": "Nur Aina Rahman",
+          "company": "Ruang Lumen Studio",
+          "role": "Lighting designer",
+          "source_url": "https://merantiquay.example/news/teluk-meranti-renovation",
+          "claim": "The announcement credits Nur Aina Rahman with the lobby lighting concept."
+        }
+      ]
+    }
+  ]
+}
