@@ -1,5 +1,7 @@
 # SignalProspect
 
+SignalProspect helps sales teams find prospects and decide who to contact next by tracking public signals like project announcements and tenders.
+
 SignalProspect turns a product description and a target customer into a ranked B2B prospect shortlist. Each qualified person comes with public sources, a reason they fit, and a concrete question you can ask them. When a project or initiative matters, the shortlist shows what the source establishes and what you still need to find out.
 
 [Quickstart](#quickstart) · [Research workflow](#research-workflow) · [Field test](#field-test) · [Weekly lists](#weekly-lists) · [Local workspace](#local-workspace)
